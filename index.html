@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">
+<title>DJ BREEZE — Wunschbox</title><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="ambient a1"></div><div class="ambient a2"></div><div class="ambient a3"></div>
+<div class="appShell">
+<aside class="sidebar">
+  <div class="brand"><span class="brandDj">DJ</span><strong>BREEZE</strong><i>✦</i></div>
+  <div class="sideTag">OFFICIAL WISHBOX</div>
+  <nav><button class="navItem active" data-go="start">⌂ <span>Home</span></button><button class="navItem" data-go="visitor">♫ <span>Wunschbox</span></button><button class="navItem" data-go="events">◉ <span>Events</span></button><button class="navItem" data-go="about">♡ <span>Über mich</span></button><button class="navItem" data-go="djLogin">♛ <span>DJ Control</span></button></nav>
+  <div class="nowSide"><small>NOW PLAYING</small><b>Sunset Vibes</b><span>DJ Breeze</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <p class="sideFoot">FEEL THE VIBES.<br>MAKE A REQUEST.</p>
+</aside>
+
+<main class="mainArea">
+<header class="topbar"><div class="mobileBrand">DJ <b>BREEZE</b></div><div class="liveDot">● LIVE WISHBOX</div><button class="topControl" id="topDj">DJ CONTROL ↗</button></header>
+
+<section id="start" class="screen homeScreen">
+  <div class="heroPanel"><div class="heroNoise"></div><div class="heroContent"><p class="kicker">FEEL THE VIBES. MAKE A REQUEST.</p><h1><span>DJ</span> BREEZE</h1><p class="heroSub">Willkommen bei der <strong>WUNSCHBOX</strong></p><p class="heroText">Dein Song. Deine Nacht. Dein Moment auf der Tanzfläche.</p><div class="heroButtons"><button id="visitorBtn" class="primary big">♫ SONG WÜNSCHEN</button><button id="djBtn" class="ghost big">♛ DJ CONTROL</button></div></div><div class="heroStat"><small>WÜNSCHE HEUTE</small><strong>LIVE</strong><span>Die Party entscheidet.</span></div></div>
+  <div class="homeGrid"><article class="infoCard neon"><span>✦</span><h3>WUNSCHBOX</h3><p>Wünsch dir deinen Lieblingssong und bring die Crowd zum Beben.</p></article><article class="infoCard"><span>♡</span><h3>VOTE THE VIBE</h3><p>Die beliebtesten Songs gehören nach oben auf die Playlist.</p></article><article class="infoCard"><span>◉</span><h3>LIVE & LOUD</h3><p>Der DJ behält alles im Blick und entscheidet, was als Nächstes läuft.</p></article></div>
+</section>
+
+<section class="screen visitorScreen" id="visitor" hidden>
+ <div class="pageIntro"><p class="kicker">MAKE A REQUEST</p><h2>Wünsch dir <em>deinen</em> Song.</h2><p>Such deinen Lieblingssong und schick ihn direkt an DJ Breeze.</p></div>
+ <div class="searchCard"><form id="searchForm"><div class="fieldGrid"><label>SONGTITEL<input id="title" required maxlength="100" placeholder="z. B. Blinding Lights"></label><label>INTERPRET<input id="artist" required maxlength="100" placeholder="z. B. The Weeknd"></label></div><button class="primary searchBtn">⌕ SONG SUCHEN</button></form><div id="results"></div><p id="msg" class="message"></p></div>
+ <div class="listHead"><div><p class="kicker">THE CROWD WANTS</p><h2>Beliebte Wünsche <span>🔥</span></h2></div><button class="iconBtn" onclick="loadWishes()" aria-label="Aktualisieren">↻</button></div><div id="publicWishes" class="wishList"></div><button class="back secondary">← Zurück zur Startseite</button>
+</section>
+
+<section class="screen loginScreen" id="djLogin" hidden><div class="loginBox"><div class="crown">♛</div><p class="kicker">DJ ONLY · RESTRICTED ACCESS</p><h2>Control the <em>vibe.</em></h2><p>Willkommen im DJ Control Room. Gib deinen geheimen Code ein.</p><input id="djPassword" type="password" placeholder="DJ-Code eingeben" autocomplete="current-password"><button id="loginBtn" class="primary big">CONTROL ROOM ÖFFNEN ↗</button><p id="loginMsg" class="message"></p><button class="back secondary">← Zurück</button></div></section>
+
+<section class="screen adminScreen" id="adminPanel" hidden>
+ <div class="adminTop"><div><p class="kicker">♛ DJ CONTROL ROOM</p><h2>Hier hast du die <em>Kontrolle.</em></h2><p>Verwalte die Wünsche deiner Crowd in Echtzeit.</p></div><button class="secondary" id="logoutBtn">LOGOUT ↗</button></div>
+ <div class="stats"><div><small>OFFENE WÜNSCHE</small><strong id="statTotal">0</strong><span>Aktuell in der Queue</span></div><div><small>GESAMTE VOTES</small><strong id="statVotes">0</strong><span>Die Crowd hat entschieden</span></div><div><small>STATUS</small><strong class="online">LIVE</strong><span>Automatisch synchronisiert</span></div></div>
+ <div class="controlBar"><div><p class="kicker">SONGWÜNSCHE</p><h3>Deine Queue</h3></div><div class="adminTools"><button class="filter active" data-filter="votes">🔥 Beliebteste</button><button class="filter" data-filter="new">🕒 Neueste</button><button class="filter" data-filter="alpha">A–Z</button></div></div><div id="adminWishes" class="adminList"></div>
+</section>
+
+<footer><div class="footerBrand">DJ <b>BREEZE</b></div><p>MUSIC ISN'T JUST WHAT I DO. <strong>IT'S WHO I AM.</strong></p><span>FEEL THE VIBES ✦</span></footer>
+</main></div>
+<script src="app.js"></script><script>document.querySelectorAll('.navItem[data-go]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navItem').forEach(x=>x.classList.toggle('active',x===b));const id=b.dataset.go;if(id==='visitor'){show('visitor');loadWishes()}else show(id)});document.getElementById('topDj').onclick=()=>show('djLogin');</script>
+</body></html>
